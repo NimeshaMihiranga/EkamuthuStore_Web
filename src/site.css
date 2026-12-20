@@ -6503,12 +6503,20 @@ body,
   color: #96721d;
   font-size: 23px;
 }
+.account-feature-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .account-feature-panel h4,
 .account-option-card h4 {
   margin: 16px 0 6px;
   color: #1b3859;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: Manrope, "Segoe UI", Arial, sans-serif;
   font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.025em;
 }
 .account-feature-panel p {
   max-width: 440px;
@@ -6969,6 +6977,27 @@ body,
 }
 .account-danger-panel .account-signout-button:hover { border-color: #c77778; background: #a34449; color: #fff; }
 @media (max-width: 760px) {
+  .account-page-content { width: calc(100% - 28px); max-width: none; margin: 0 auto; padding-top: 22px; }
+  .account-page-titlebar { width: 100%; min-width: 0; margin-bottom: 14px; padding: 0 2px 14px; gap: 8px; }
+  .account-page-titlebar > div { width: 100%; min-width: 0; }
+  .account-page-titlebar p { margin-bottom: 4px; font-size: 9px; }
+  .account-page-titlebar h1 {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 28px;
+    line-height: 1.02;
+  }
+  .account-page-titlebar > div > span { margin-top: 5px; font-size: 11px; line-height: 1.5; }
+  .account-navigation-toggle { width: 100%; }
+  .account-tab-layout { width: 100%; min-width: 0; }
+  .account-tab-panel { width: 100%; min-width: 0; }
+  .account-tab-panel-heading h3 { overflow-wrap: anywhere; font-size: 21px; }
+  .account-feature-panel { min-height: 270px; padding: 28px 18px; }
+  .account-feature-panel h4 { font-size: 21px; }
+  .account-feature-panel p { font-size: 11px; }
+  .account-feature-icon { width: 50px; height: 50px; }
+  body.has-mobile-bottom-nav .account-page { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
   .account-profile-feedback,
   .account-profile-loading { margin-right: 16px; margin-left: 16px; }
   .account-profile-editor { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px 16px; }
@@ -7098,6 +7127,9 @@ body,
 }
 
 @media (max-width: 380px) {
+  .account-page-content { width: calc(100% - 20px); }
+  .account-page-titlebar h1 { font-size: 25px; }
+  .account-tab-panel-heading { padding-right: 13px; padding-left: 13px; }
   .catalog-grid,
   .journal-grid,
   .product-grid {

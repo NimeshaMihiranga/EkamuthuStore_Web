@@ -2008,7 +2008,12 @@ function App() {
                 )}
                 {accountTab === 'addresses' && (
                   <div className="account-feature-panel">
-                    <span className="account-feature-icon" aria-hidden="true">⌂</span>
+                    <span className="account-feature-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                        <path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" />
+                        <circle cx="12" cy="10" r="2" />
+                      </svg>
+                    </span>
                     <h4>Delivery addresses</h4>
                     <p>Delivery details are collected securely at checkout. Saved address book entries are not available yet.</p>
                     <a href="#shop">Continue shopping</a>
