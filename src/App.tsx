@@ -193,26 +193,26 @@ type CustomerProfile = {
 
 type AccountTab = 'profile' | 'addresses' | 'payments' | 'points' | 'orders' | 'returns' | 'cancellations' | 'reviews' | 'danger'
 
-const accountTabGroups: Array<{ heading: string; tabs: Array<{ id: AccountTab; label: string; icon: string }> }> = [
+const accountTabGroups: Array<{ heading: string; tabs: Array<{ id: AccountTab; label: string }> }> = [
   {
     heading: 'Manage My Account',
     tabs: [
-      { id: 'profile', label: 'My Profile', icon: '◉' },
-      { id: 'addresses', label: 'Address Book', icon: '⌂' },
-      { id: 'payments', label: 'My Payment Options', icon: '▤' },
-      { id: 'points', label: 'Points', icon: '✦' },
+      { id: 'profile', label: 'My Profile' },
+      { id: 'addresses', label: 'Address Book' },
+      { id: 'payments', label: 'My Payment Options' },
+      { id: 'points', label: 'Points' },
     ],
   },
   {
     heading: 'My Orders',
     tabs: [
-      { id: 'orders', label: 'My Orders', icon: '▣' },
-      { id: 'returns', label: 'My Returns', icon: '↩' },
-      { id: 'cancellations', label: 'My Cancellations', icon: '×' },
+      { id: 'orders', label: 'My Orders' },
+      { id: 'returns', label: 'My Returns' },
+      { id: 'cancellations', label: 'My Cancellations' },
     ],
   },
-  { heading: 'My Reviews', tabs: [{ id: 'reviews', label: 'My Reviews', icon: '☆' }] },
-  { heading: 'Session', tabs: [{ id: 'danger', label: 'Danger Zone', icon: '!' }] },
+  { heading: 'My Reviews', tabs: [{ id: 'reviews', label: 'My Reviews' }] },
+  { heading: 'Session', tabs: [{ id: 'danger', label: 'Danger Zone' }] },
 ]
 const accountTabLabels: Record<AccountTab, string> = {
   profile: 'My Profile',
@@ -224,6 +224,34 @@ const accountTabLabels: Record<AccountTab, string> = {
   cancellations: 'My Cancellations',
   reviews: 'My Reviews',
   danger: 'Danger Zone',
+}
+
+function AccountTabIcon({ tab }: { tab: AccountTab }) {
+  if (tab === 'profile') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6" /></svg>
+  }
+  if (tab === 'addresses') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></svg>
+  }
+  if (tab === 'payments') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 9h18M7 15h3" /></svg>
+  }
+  if (tab === 'points') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" /></svg>
+  }
+  if (tab === 'orders') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>
+  }
+  if (tab === 'returns') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="M4 12h10a5 5 0 0 1 5 5" /></svg>
+  }
+  if (tab === 'cancellations') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8.5 8.5 7 7m0-7-7 7" /></svg>
+  }
+  if (tab === 'reviews') {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg>
+  }
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3 4.5 5v5.5c0 4.7 3 8.8 7.5 10.5 4.5-1.7 7.5-5.8 7.5-10.5V5L12 3Z" /><path d="M12 8v5M12 16.5v.1" /></svg>
 }
 
 function AccountOrders({
@@ -1832,7 +1860,7 @@ function App() {
                           if (accountNavigationOpen) closeAccountNavigation()
                         }}
                       >
-                        <span className="account-tab-icon" aria-hidden="true">{tab.icon}</span>
+                        <span className="account-tab-icon" aria-hidden="true"><AccountTabIcon tab={tab.id} /></span>
                         <span>{tab.label}</span>
                         {tab.id === 'orders' && customerOrders.length > 0 && <span className="account-tab-count">{customerOrders.length}</span>}
                         {tab.id === 'cancellations' && customerOrders.some((order) => order.status === 'cancelled') && (
