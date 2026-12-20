@@ -7263,12 +7263,93 @@ body,
     height: 21px;
   }
   #root:has(> .admin-shell) .admin-topbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: center;
-    gap: 10px;
+    gap: 8px 10px;
+    min-height: 118px;
+    padding: 10px 12px 12px;
+  }
+  #root:has(> .admin-shell) .admin-mobile-menu-button {
+    grid-column: 1;
+    grid-row: 1;
   }
   #root:has(> .admin-shell) .admin-topbar > div:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
+  }
+  #root:has(> .admin-shell) .admin-topbar h1 {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  #root:has(> .admin-shell) .admin-breadcrumb {
+    margin-bottom: 3px;
+    font-size: 8px;
+  }
+  #root:has(> .admin-shell) .admin-top-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  #root:has(> .admin-shell) .admin-top-actions .admin-search,
+  #root:has(> .admin-shell) .admin-top-actions .admin-icon-button,
+  #root:has(> .admin-shell) .admin-top-actions .admin-demo-badge {
+    display: none;
+  }
+  #root:has(> .admin-shell) .admin-site-controller {
+    min-width: 0;
+  }
+  #root:has(> .admin-shell) .admin-site-controller span {
+    display: none;
+  }
+  #root:has(> .admin-shell) .admin-site-controller select {
+    width: 126px;
+    height: 38px;
+  }
+  #root:has(> .admin-shell) .admin-top-actions > a {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #263758;
+    border-radius: 9px;
+    background: #121d36;
+    color: #d9e8ff;
+    white-space: nowrap;
+  }
+
+  #root:has(> .admin-shell) .admin-dashboard-grid {
+    gap: 10px;
+    margin-top: 10px;
+  }
+  #root:has(> .admin-shell) .admin-chart-card,
+  #root:has(> .admin-shell) .admin-status-card,
+  #root:has(> .admin-shell) .admin-donut-card,
+  #root:has(> .admin-shell) .admin-kpi-card {
+    border-color: #1d2947;
+    border-radius: 14px;
+  }
+  #root:has(> .admin-shell) .admin-chart-card {
+    padding: 14px 12px 10px;
+  }
+  #root:has(> .admin-shell) .admin-panel-heading {
+    margin-bottom: 12px;
+  }
+  #root:has(> .admin-shell) .admin-panel-heading h2 {
+    font-size: 14px;
+  }
+  #root:has(> .admin-shell) .admin-chart-legend {
+    margin-bottom: 8px;
+  }
+  #root:has(> .admin-shell) .admin-line-chart {
+    padding: 8px 4px 0;
   }
 
   #root:has(> .admin-shell) .admin-sidebar {
@@ -7356,5 +7437,7 @@ body,
   #root:has(> .admin-shell) .admin-main {
     height: auto;
     min-height: 100dvh;
+    padding-right: 10px;
+    padding-left: 10px;
   }
 }
