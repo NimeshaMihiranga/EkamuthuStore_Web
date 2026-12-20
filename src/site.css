@@ -6989,3 +6989,124 @@ body,
   .account-profile-save,
   .account-contact-support { transition: none; }
 }
+
+/* Cross-page mobile safety. Keep long content within the viewport on every route. */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  #root > main { width: 100%; min-width: 0; }
+  .header { grid-template-columns: 44px 1fr auto; }
+  .header .brand { justify-self: center; }
+  .header-actions { gap: 5px; }
+  .header-actions .account-button { max-width: 38px; overflow: hidden; white-space: nowrap; }
+  .header-actions .cart-button { display: inline-grid; grid-auto-flow: column; align-items: center; }
+
+  .catalog-grid,
+  .product-grid,
+  .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-grid,
+  .journal-grid,
+  .category-grid,
+  .product-grid {
+    min-width: 0;
+  }
+  .story-content,
+  .product-information,
+  .footer,
+  .feature,
+  .account-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-content > img,
+  .feature-image,
+  .story-content > div,
+  .feature-copy {
+    width: 100%;
+  }
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-information table,
+  .checkout-shell,
+  .account-tab-panel,
+  .account-page-content,
+  .admin-main {
+    max-width: 100%;
+  }
+  .checkout-form,
+  .checkout-fields,
+  .payment-options {
+    min-width: 0;
+  }
+  .checkout-fields input,
+  .checkout-fields textarea,
+  .account-profile-form input,
+  .admin-main input,
+  .admin-main textarea,
+  .admin-main select {
+    max-width: 100%;
+  }
+  .admin-panel-card,
+  .admin-chart-card,
+  .admin-donut-card,
+  .admin-kpi-card,
+  .admin-overview-grid,
+  .admin-stat-grid {
+    min-width: 0;
+  }
+  .admin-main table,
+  .checkout-line-items,
+  .account-tab-panel {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .header { height: 64px; padding-right: 10px; padding-left: 10px; }
+  .brand,
+  .brand img { max-width: 150px; }
+  .header-actions { min-width: 78px; }
+  .header-actions .account-button { min-width: 34px; padding: 0 8px; }
+
+  .catalog-grid,
+  .journal-grid,
+  .product-grid {
+    gap: 12px;
+  }
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .catalog-toolbar {
+    height: auto;
+    min-height: 58px;
+    gap: 10px;
+  }
+  .checkout-page { width: 100%; }
+  .checkout-header { overflow: hidden; }
+  .checkout-form { padding-right: 12px; padding-left: 12px; }
+  .account-page-content { width: 100%; }
+  .account-tab-layout { width: 100%; }
+  .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-topbar,
+  .admin-welcome {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .catalog-grid,
+  .journal-grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
+  .brand { font-size: 15px; }
+  .header-actions { min-width: 72px; }
+  .admin-stat-grid { grid-template-columns: 1fr; }
+}
