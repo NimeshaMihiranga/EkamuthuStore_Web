@@ -7240,3 +7240,121 @@ body,
     font-family: Manrope, "Segoe UI", Arial, sans-serif;
   }
 }
+
+.admin-mobile-menu-button,
+.admin-mobile-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .admin-mobile-menu-button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #21466d;
+  }
+  .admin-mobile-menu-button svg {
+    width: 21px;
+    height: 21px;
+  }
+  #root:has(> .admin-shell) .admin-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #root:has(> .admin-shell) .admin-topbar > div:nth-of-type(1) {
+    min-width: 0;
+  }
+
+  #root:has(> .admin-shell) .admin-sidebar {
+    position: fixed;
+    z-index: 3000;
+    inset: 0 auto 0 0;
+    display: block;
+    width: min(278px, 84vw);
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    padding: 14px 12px 18px;
+    border: 0;
+    border-right: 1px solid rgba(148,174,222,.24);
+    border-bottom: 0;
+    box-shadow: 20px 0 50px rgba(2,15,30,.34);
+    transform: translateX(-105%);
+    transition: transform .28s ease;
+  }
+  #root:has(> .admin-shell.mobile-admin-menu-open) .admin-sidebar {
+    transform: translateX(0);
+  }
+  #root:has(> .admin-shell) .admin-brand {
+    min-height: 54px;
+    margin: 0 2px 13px;
+  }
+  #root:has(> .admin-shell) .admin-brand img {
+    width: 118px;
+    height: 42px;
+  }
+  #root:has(> .admin-shell) .admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: visible;
+    padding: 0;
+  }
+  #root:has(> .admin-shell) .admin-nav-label {
+    display: block;
+  }
+  #root:has(> .admin-shell) .admin-nav-item {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 0 12px;
+  }
+  #root:has(> .admin-shell) .admin-nav-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+  #root:has(> .admin-shell) .admin-nav-text {
+    display: block;
+  }
+  #root:has(> .admin-shell) .admin-nav-item small {
+    display: inline-grid;
+  }
+  #root:has(> .admin-shell) .admin-sidebar-bottom {
+    display: flex;
+  }
+  #root:has(> .admin-shell) .admin-sidebar-collapse {
+    display: none;
+  }
+  .admin-mobile-sidebar-backdrop {
+    position: fixed;
+    z-index: 2999;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(4,18,34,.48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .admin-mobile-sidebar-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  #root:has(> .admin-shell) .admin-main {
+    height: auto;
+    min-height: 100dvh;
+  }
+}

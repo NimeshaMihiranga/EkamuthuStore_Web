@@ -325,6 +325,7 @@ function AccountOrders({
 function AdminPanel() {
   const [section, setSection] = useState<AdminSection>('dashboard')
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [mobileAdminMenuOpen, setMobileAdminMenuOpen] = useState(false)
   const [adminSummary, setAdminSummary] = useState<AdminSummary | null>(null)
   const [adminOrders, setAdminOrders] = useState<AdminOrder[]>([])
   const [adminLoading, setAdminLoading] = useState(true)
@@ -655,7 +656,7 @@ function AdminPanel() {
   }
 
   return (
-    <main className={`admin-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
+    <main className={`admin-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}${mobileAdminMenuOpen ? ' mobile-admin-menu-open' : ''}`}>
       <aside className="admin-sidebar">
         <a className="admin-brand" href="/#home" aria-label="Ekamuthu home">
           <img src="/images/logo-ekamuthu.webp" alt="Ekamuthu" />
@@ -679,7 +680,10 @@ function AdminPanel() {
             <button
               className={section === item.id ? 'admin-nav-item selected' : 'admin-nav-item'}
               key={item.id}
-              onClick={() => setSection(item.id)}
+              onClick={() => {
+                setSection(item.id)
+                setMobileAdminMenuOpen(false)
+              }}
             >
               <span className="admin-nav-icon" aria-hidden="true">{item.icon}</span>
               <span className="admin-nav-text">{item.label}</span>
@@ -688,9 +692,25 @@ function AdminPanel() {
           ))}
         </nav>
       </aside>
+      <button
+        className={`admin-mobile-sidebar-backdrop${mobileAdminMenuOpen ? ' open' : ''}`}
+        type="button"
+        aria-label="Close admin sidebar"
+        tabIndex={mobileAdminMenuOpen ? 0 : -1}
+        onClick={() => setMobileAdminMenuOpen(false)}
+      />
 
       <section className="admin-main">
         <header className="admin-topbar">
+          <button
+            className="admin-mobile-menu-button"
+            type="button"
+            aria-label="Open admin sidebar"
+            aria-expanded={mobileAdminMenuOpen}
+            onClick={() => setMobileAdminMenuOpen(true)}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
           <div>
             <p className="admin-breadcrumb">Ekamuthu Store <span>/</span> {sections.find((item) => item.id === section)?.label}</p>
             <h1>{sections.find((item) => item.id === section)?.label || 'Dashboard'}</h1>
