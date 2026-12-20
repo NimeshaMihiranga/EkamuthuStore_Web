@@ -7142,3 +7142,101 @@ body,
   .header-actions { min-width: 72px; }
   .admin-stat-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 760px) {
+  .account-page {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-page-titlebar {
+    gap: 7px;
+    border-bottom-color: #dde5ee;
+  }
+  .account-page-titlebar p {
+    color: #ad8421;
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .16em;
+  }
+  .account-page-titlebar h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: clamp(24px, 7.2vw, 29px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+  }
+  .account-page-titlebar > div > span {
+    color: #7d8b9b;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -.005em;
+  }
+  .account-navigation-toggle {
+    min-height: 50px;
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+  }
+  .account-navigation-toggle small {
+    font-size: 9px;
+  }
+  .account-tab-panel-heading {
+    min-height: 70px;
+  }
+  .account-tab-panel-heading p {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: .15em;
+  }
+  .account-tab-panel-heading h3 {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.035em;
+  }
+  .account-profile-editor {
+    align-items: stretch;
+  }
+  .account-photo-editor {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-photo-change {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 10px;
+  }
+  .account-profile-form {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-profile-form > label {
+    gap: 6px;
+  }
+  .account-profile-form > label > span {
+    color: #53677e;
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .account-profile-form input {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+  }
+  .account-feature-panel h4,
+  .account-option-card h4,
+  .account-danger-copy h4 {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-feature-panel p,
+  .account-feature-note,
+  .account-option-card p,
+  .account-danger-copy > span {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-tab-button {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+  .account-tab-group > p,
+  .account-navigation-mobile-heading {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  }
+}
