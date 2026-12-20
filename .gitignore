@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+/data/product-uploads/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
