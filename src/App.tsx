@@ -1056,7 +1056,6 @@ function App() {
       }
     }
     void checkMaintenance()
-    const intervalId = window.setInterval(() => void checkMaintenance(), 1000)
     const eventSource = new EventSource('/api/realtime')
     eventSource.onmessage = (event) => {
       try {
@@ -1068,7 +1067,6 @@ function App() {
     }
     return () => {
       active = false
-      window.clearInterval(intervalId)
       eventSource.close()
     }
   }, [])
