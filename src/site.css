@@ -5131,6 +5131,104 @@ body,
   color:#fff;
   box-shadow:0 5px 14px rgba(173,132,33,.22);
 }
+
+.website-controller-panel {
+  max-width: 980px;
+}
+.website-mode-badge {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #edf6ec;
+  color: #347248;
+  font-size: 9px;
+  font-weight: 800;
+}
+.website-mode-badge.mode-maintenance {
+  background: #fff4d8;
+  color: #8a6514;
+}
+.website-mode-badge.mode-coming-soon {
+  background: #edf3fb;
+  color: #315f89;
+}
+.website-mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+}
+.website-mode-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 150px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid #dce6da;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #173c2a;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.website-mode-card:hover {
+  transform: translateY(-2px);
+  border-color: #9ab79d;
+  box-shadow: 0 10px 24px rgba(23,60,42,.12);
+}
+.website-mode-card.active {
+  border: 2px solid #173c2a;
+  background: #f7faf5;
+}
+.website-mode-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf6ec;
+  color: #173c2a;
+  font-size: 21px;
+}
+.website-mode-card div {
+  min-width: 0;
+}
+.website-mode-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.website-mode-card p {
+  margin: 0;
+  color: #607568;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.website-mode-card small {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #edf6ec;
+  color: #347248;
+  font-size: 9px;
+  font-weight: 800;
+}
+.website-mode-card.active small {
+  background: #173c2a;
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .website-mode-options {
+    grid-template-columns: 1fr;
+  }
+  .website-controller-panel .admin-panel-heading {
+    align-items: flex-start;
+  }
+}
 .admin-product-form-error {
   margin:14px 0 0;
   color:#a12e38;

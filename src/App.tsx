@@ -156,6 +156,7 @@ type AdminSection =
   | 'messages'
   | 'users'
   | 'admins'
+  | 'website'
 
 type AdminSummary = {
   totalSales: number
@@ -626,6 +627,7 @@ function AdminPanel() {
     { id: 'messages', label: 'Contact Messages', icon: '✉' },
     { id: 'users', label: 'Users', icon: '♙' },
     { id: 'admins', label: 'Admins', icon: '◆' },
+    { id: 'website', label: 'Website Controller', icon: '◎' },
   ]
 
   if (adminAuthLoading || !adminAuthorized) {
@@ -716,14 +718,6 @@ function AdminPanel() {
             <h1>{sections.find((item) => item.id === section)?.label || 'Dashboard'}</h1>
           </div>
           <div className="admin-top-actions">
-            <label className="admin-site-controller">
-              <span>Website controller</span>
-              <select value={siteMode} onChange={(event) => void setWebsiteMode(event.target.value as 'live' | 'maintenance' | 'coming-soon')}>
-                <option value="live">Live</option>
-                <option value="maintenance">Maintenance</option>
-                <option value="coming-soon">Coming soon</option>
-              </select>
-            </label>
             <label className="admin-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search dashboard" /></label>
             <button className="admin-icon-button" type="button" aria-label="Theme">☼</button>
             <button className="admin-icon-button" type="button" aria-label="Applications">▦</button>
@@ -877,6 +871,32 @@ function AdminPanel() {
               {storeAdmins.map((admin) => (
                 <article className="admin-resource-card" key={admin.id}><div className="admin-avatar">{admin.name.charAt(0).toUpperCase()}</div><div><strong>{admin.name}</strong><span>{admin.email}</span></div><small>{admin.role}</small></article>
               ))}
+            </div>
+          </section>
+        )}
+
+        {section === 'website' && (
+          <section className="admin-panel-card admin-full-panel website-controller-panel">
+            <div className="admin-panel-heading">
+              <div><h2>Website Controller</h2><p>Choose how the public storefront is displayed</p></div>
+              <span className={`website-mode-badge mode-${siteMode}`}>{siteMode === 'live' ? 'Public: Live' : siteMode === 'maintenance' ? 'Public: Maintenance' : 'Public: Coming Soon'}</span>
+            </div>
+            <div className="website-mode-options">
+              <button type="button" className={`website-mode-card${siteMode === 'live' ? ' active' : ''}`} onClick={() => void setWebsiteMode('live')}>
+                <span className="website-mode-icon" aria-hidden="true">◉</span>
+                <div><strong>Live</strong><p>Public users can browse and use the normal storefront.</p></div>
+                <small>{siteMode === 'live' ? 'Active' : 'Activate'}</small>
+              </button>
+              <button type="button" className={`website-mode-card${siteMode === 'maintenance' ? ' active' : ''}`} onClick={() => void setWebsiteMode('maintenance')}>
+                <span className="website-mode-icon" aria-hidden="true">⚙</span>
+                <div><strong>Maintenance</strong><p>Public users see the maintenance page.</p></div>
+                <small>{siteMode === 'maintenance' ? 'Active' : 'Activate'}</small>
+              </button>
+              <button type="button" className={`website-mode-card${siteMode === 'coming-soon' ? ' active' : ''}`} onClick={() => void setWebsiteMode('coming-soon')}>
+                <span className="website-mode-icon" aria-hidden="true">◇</span>
+                <div><strong>Coming Soon</strong><p>Public users see the launch/coming-soon page.</p></div>
+                <small>{siteMode === 'coming-soon' ? 'Active' : 'Activate'}</small>
+              </button>
             </div>
           </section>
         )}
