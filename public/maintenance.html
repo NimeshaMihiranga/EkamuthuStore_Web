@@ -421,14 +421,52 @@
       </footer>
     </div>
     <script>
-      const mode = new URLSearchParams(window.location.search).get('mode')
-      if (mode === 'coming-soon') {
+      const applyMode = (mode) => {
+        if (mode !== 'coming-soon') return
         document.title = 'Coming soon | Ekamuthu Rice'
         document.querySelector('.top-note').innerHTML = '<span aria-hidden="true"></span> Something good is on the way'
         document.querySelector('.eyebrow').textContent = 'Launching soon'
         document.querySelector('#page-title').innerHTML = 'Coming<br /><em>soon.</em>'
         document.querySelector('.description').textContent = 'The Ekamuthu store is preparing for launch. We’ll be ready to welcome you soon.'
         document.querySelector('.sinhala').textContent = 'ඉතා ඉක්මනින් අපගේ වෙබ් අඩවිය ඔබ වෙත ළඟාවෙයි.'
+      }
+
+      const syncMode = async () => {
+        try {
+          const response = await fetch('/api/site/status', { cache: 'no-store' })
+          if (!response.ok) return
+          const status = await response.json()
+          const mode = status.mode || 'live'
+          if (!status.maintenance || mode === 'live') {
+            window.location.replace('/')
+            return
+          }
+          const targetUrl = `/maintenance.html?mode=${encodeURIComponent(mode)}`
+          if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+            window.location.replace(targetUrl)
+            return
+          }
+          applyMode(mode)
+        } catch {
+          // Keep the current public mode page if status cannot be reached.
+        }
+      }
+
+      const initialMode = new URLSearchParams(window.location.search).get('mode') || 'maintenance'
+      applyMode(initialMode)
+      syncMode()
+      window.setInterval(syncMode, 5000)
+
+      if ('EventSource' in window) {
+        const events = new EventSource('/api/realtime')
+        events.onmessage = (event) => {
+          try {
+            const update = JSON.parse(event.data)
+            if (update.type === 'maintenance') syncMode()
+          } catch {
+            // Ignore malformed realtime events.
+          }
+        }
       }
     </script>
   </body>

@@ -1057,9 +1057,19 @@ function App() {
     }
     void checkMaintenance()
     const intervalId = window.setInterval(() => void checkMaintenance(), 5000)
+    const eventSource = new EventSource('/api/realtime')
+    eventSource.onmessage = (event) => {
+      try {
+        const update = JSON.parse(event.data) as { type?: string }
+        if (update.type === 'maintenance') void checkMaintenance()
+      } catch {
+        // Ignore malformed realtime events.
+      }
+    }
     return () => {
       active = false
       window.clearInterval(intervalId)
+      eventSource.close()
     }
   }, [])
 
