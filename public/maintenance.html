@@ -455,7 +455,7 @@
       const initialMode = new URLSearchParams(window.location.search).get('mode') || 'maintenance'
       applyMode(initialMode)
       syncMode()
-      window.setInterval(syncMode, 5000)
+      window.setInterval(syncMode, 1000)
 
       if ('EventSource' in window) {
         const events = new EventSource('/api/realtime')

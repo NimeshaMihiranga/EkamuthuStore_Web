@@ -7565,3 +7565,120 @@ body,
     padding-left: 10px;
   }
 }
+
+/* Modern light Ekamuthu admin theme */
+#root:has(> .admin-shell) .admin-shell {
+  background:#f3f5f2;
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-sidebar {
+  border-right:1px solid #dfe7de;
+  background:#123b28;
+  box-shadow:10px 0 34px rgba(17,50,35,.10);
+}
+#root:has(> .admin-shell) .admin-sidebar::before {
+  background:
+    radial-gradient(circle at 20% 8%,rgba(255,255,255,.07),transparent 34%),
+    linear-gradient(180deg,#123b28,#0d2e20);
+}
+#root:has(> .admin-shell) .admin-main {
+  background:#f3f5f2;
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-topbar {
+  min-height:78px;
+  border-bottom:1px solid #dde6dc;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 8px 24px rgba(24,63,42,.055);
+  backdrop-filter:blur(12px);
+}
+#root:has(> .admin-shell) .admin-topbar h1 {
+  color:#173c2a;
+  font-family:Manrope,"Segoe UI",sans-serif;
+  font-weight:800;
+  letter-spacing:-.035em;
+}
+#root:has(> .admin-shell) .admin-breadcrumb {
+  color:#7b8a7f;
+}
+#root:has(> .admin-shell) .admin-brand {
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+#root:has(> .admin-shell) .admin-brand span {
+  color:#f2cf62;
+}
+#root:has(> .admin-shell) .admin-nav-label {
+  color:#96ab9d;
+}
+#root:has(> .admin-shell) .admin-nav-item {
+  color:#bbccbF;
+}
+#root:has(> .admin-shell) .admin-nav-item:hover {
+  border-color:rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  color:#fff;
+}
+#root:has(> .admin-shell) .admin-nav-item.selected {
+  border-color:rgba(242,207,98,.22);
+  background:#e9f1e7;
+  color:#173c2a;
+  box-shadow:0 7px 18px rgba(6,28,18,.16);
+}
+#root:has(> .admin-shell) .admin-nav-item.selected::before {
+  background:#d7ad32;
+}
+#root:has(> .admin-shell) .admin-nav-item.selected .admin-nav-icon {
+  border-color:#d9dfb9;
+  background:#fff5cf;
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-nav-icon {
+  border-color:rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  color:#b9cbbf;
+}
+#root:has(> .admin-shell) .admin-sidebar-collapse,
+#root:has(> .admin-shell) .admin-sidebar-bottom {
+  border-color:rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);
+}
+#root:has(> .admin-shell) .admin-chart-card,
+#root:has(> .admin-shell) .admin-status-card,
+#root:has(> .admin-shell) .admin-donut-card,
+#root:has(> .admin-shell) .admin-kpi-card,
+#root:has(> .admin-shell) .admin-panel-card {
+  border:1px solid #e1e7df;
+  background:#fff;
+  color:#173c2a;
+  box-shadow:0 12px 30px rgba(32,70,48,.07);
+}
+#root:has(> .admin-shell) .admin-panel-heading h2 {
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-panel-heading p,
+#root:has(> .admin-shell) .admin-kpi-card span,
+#root:has(> .admin-shell) .admin-kpi-card small {
+  color:#7a887d;
+}
+#root:has(> .admin-shell) .admin-kpi-card strong,
+#root:has(> .admin-shell) .admin-donut strong {
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-donut {
+  background:conic-gradient(#3e9860 0 38%,#d9ad38 38% 68%,#dfe7dc 68%);
+}
+#root:has(> .admin-shell) .admin-donut::after {
+  background:#fff;
+}
+#root:has(> .admin-shell) .admin-chart-card .chart-grid path {
+  stroke:#e6ebe4;
+}
+#root:has(> .admin-shell) .admin-panel-heading > button:not(.admin-add-button),
+#root:has(> .admin-shell) .admin-top-actions > a {
+  color:#173c2a;
+}
+#root:has(> .admin-shell) .admin-top-actions > a {
+  border:1px solid #dce5da;
+  background:#fff;
+}

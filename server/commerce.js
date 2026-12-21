@@ -278,10 +278,17 @@ export function mountCommerceRoutes(app, {
     response.setHeader('Content-Type', 'text/event-stream')
     response.setHeader('Cache-Control', 'no-cache')
     response.setHeader('Connection', 'keep-alive')
+    response.setHeader('X-Accel-Buffering', 'no')
     response.flushHeaders()
     realtimeClients.add(response)
     response.write(`data: ${JSON.stringify({ type: 'connected', timestamp: new Date().toISOString() })}\n\n`)
-    request.on('close', () => realtimeClients.delete(response))
+    const keepAlive = setInterval(() => {
+      if (!response.writableEnded) response.write(': keepalive\n\n')
+    }, 15000)
+    request.on('close', () => {
+      clearInterval(keepAlive)
+      realtimeClients.delete(response)
+    })
   })
 
   app.get('/api/site/status', (_request, response) => {
