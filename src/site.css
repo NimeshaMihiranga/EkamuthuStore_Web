@@ -5462,6 +5462,12 @@ body,
   font-size:13px;
   transition:background .2s ease,color .2s ease;
 }
+#root:has(> .admin-shell) .admin-nav-icon svg {
+  width:17px;
+  height:17px;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
 #root:has(> .admin-shell) .admin-nav-text {
   overflow:hidden;
   flex:1;
@@ -7507,8 +7513,6 @@ body,
     border-radius: 0;
     background: transparent;
     color: #94a9cc;
-    font-family: "Segoe UI Symbol", "Noto Sans Symbols", sans-serif;
-    font-size: 16px;
     line-height: 1;
   }
   #root:has(> .admin-shell) .admin-nav-item.selected .admin-nav-icon {

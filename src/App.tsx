@@ -158,6 +158,35 @@ type AdminSection =
   | 'admins'
   | 'website'
 
+function AdminNavIcon({ section }: { section: AdminSection }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  if (section === 'dashboard') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+  }
+  if (section === 'products') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z" /><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5" /></svg>
+  }
+  if (section === 'orders') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
+  }
+  if (section === 'categories') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+  }
+  if (section === 'outlets') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></svg>
+  }
+  if (section === 'messages') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+  }
+  if (section === 'users') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="9" cy="8" r="3" /><path d="M3.5 19c.7-3.7 2.8-5.5 5.5-5.5s4.8 1.8 5.5 5.5" /><path d="M16 11a3 3 0 1 0 0-6M17 14c2.2.3 3.5 2 4 5" /></svg>
+  }
+  if (section === 'admins') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 3 4.5 6v5.5c0 4.5 3 8.2 7.5 9.5 4.5-1.3 7.5-5 7.5-9.5V6L12 3Z" /><path d="m9.5 12 1.7 1.7 3.8-4" /></svg>
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4V2M20 12h2M12 20v2M4 12H2" /></svg>
+}
+
 type AdminSummary = {
   totalSales: number
   orderCount: number
@@ -618,16 +647,16 @@ function AdminPanel() {
       setAdminAuthLoading(false)
     }
   }
-  const sections: { id: AdminSection; label: string; icon: string }[] = [
-    { id: 'dashboard', label: 'Dashboard', icon: '▦' },
-    { id: 'products', label: 'Products', icon: '◫' },
-    { id: 'orders', label: 'Orders', icon: '▤' },
-    { id: 'categories', label: 'Categories', icon: '⊞' },
-    { id: 'outlets', label: 'Outlets', icon: '⌖' },
-    { id: 'messages', label: 'Contact Messages', icon: '✉' },
-    { id: 'users', label: 'Users', icon: '♙' },
-    { id: 'admins', label: 'Admins', icon: '◆' },
-    { id: 'website', label: 'Website Controller', icon: '◎' },
+  const sections: { id: AdminSection; label: string }[] = [
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'products', label: 'Products' },
+    { id: 'orders', label: 'Orders' },
+    { id: 'categories', label: 'Categories' },
+    { id: 'outlets', label: 'Outlets' },
+    { id: 'messages', label: 'Contact Messages' },
+    { id: 'users', label: 'Users' },
+    { id: 'admins', label: 'Admins' },
+    { id: 'website', label: 'Website Controller' },
   ]
 
   if (adminAuthLoading || !adminAuthorized) {
@@ -687,7 +716,7 @@ function AdminPanel() {
                 setMobileAdminMenuOpen(false)
               }}
             >
-              <span className="admin-nav-icon" aria-hidden="true">{item.icon}</span>
+              <span className="admin-nav-icon" aria-hidden="true"><AdminNavIcon section={item.id} /></span>
               <span className="admin-nav-text">{item.label}</span>
               {item.id === 'messages' && <small>0</small>}
             </button>
