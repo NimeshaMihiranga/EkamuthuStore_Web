@@ -7399,9 +7399,20 @@ body,
     padding: 0 14px;
   }
   #root:has(> .admin-shell) .admin-nav-icon {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #94a9cc;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+  }
+  #root:has(> .admin-shell) .admin-nav-item.selected .admin-nav-icon {
+    background: transparent;
+    color: #fff;
   }
   #root:has(> .admin-shell) .admin-nav-text {
     display: block;
