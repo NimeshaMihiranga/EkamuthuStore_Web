@@ -690,7 +690,14 @@ function AdminPanel() {
     <main className={`admin-shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}${mobileAdminMenuOpen ? ' mobile-admin-menu-open' : ''}`}>
       <aside className="admin-sidebar">
         <a className="admin-brand" href="/#home" aria-label="Ekamuthu home">
-          <img src="/images/logo-ekamuthu.webp" alt="Ekamuthu" />
+          <img
+            src="/images/logo-ekamuthu.webp"
+            alt="Ekamuthu"
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = '/images/logo-ekamuthu.webp?v=1'
+            }}
+          />
           <span>ADMIN</span>
         </a>
         <button

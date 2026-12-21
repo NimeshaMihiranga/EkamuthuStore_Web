@@ -5360,12 +5360,15 @@ body,
 }
 #root:has(> .admin-shell) .admin-brand img {
   display:block;
-  width:112px;
-  height:56px;
+  width:auto;
+  height:52px;
   min-width:68px;
-  max-width:100%;
-  flex:1 1 112px;
+  max-width:132px;
+  flex:0 1 132px;
   object-fit:contain;
+  object-position:left center;
+  opacity:1;
+  visibility:visible;
 }
 #root:has(> .admin-shell) .admin-brand span {
   flex:0 0 auto;
