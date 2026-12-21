@@ -7357,7 +7357,7 @@ body,
     z-index: 3000;
     inset: 0 auto 0 0;
     display: block;
-    width: min(278px, 84vw);
+    width: min(300px, 88vw);
     height: 100dvh;
     min-height: 100dvh;
     overflow-y: auto;
@@ -7393,21 +7393,29 @@ body,
   #root:has(> .admin-shell) .admin-nav-item {
     width: 100%;
     min-width: 0;
-    height: 43px;
+    height: 46px;
     justify-content: flex-start;
-    gap: 11px;
-    padding: 0 12px;
+    gap: 12px;
+    padding: 0 14px;
   }
   #root:has(> .admin-shell) .admin-nav-icon {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
   }
   #root:has(> .admin-shell) .admin-nav-text {
     display: block;
+    min-width: 0;
+    overflow: visible;
+    flex: 1 1 auto;
+    font-size: 12px;
+    line-height: 1.2;
+    text-overflow: clip;
+    white-space: normal;
   }
   #root:has(> .admin-shell) .admin-nav-item small {
     display: inline-grid;
+    flex: 0 0 auto;
   }
   #root:has(> .admin-shell) .admin-sidebar-bottom {
     display: flex;
